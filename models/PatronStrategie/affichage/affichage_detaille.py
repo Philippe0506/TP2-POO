@@ -11,7 +11,7 @@ class AffichageDetaille(Affichage):
         for produit in produits:
             donnees = {"id":produit.id,
                        "nom":produit.nom,
-                       "prix":produit.prix,
+                       "prix_total":produit.prix,
                        "nb_ventes":produit.nb_ventes,
                        "est_bundle":produit.est_bundle,
                        "description":produit.description,

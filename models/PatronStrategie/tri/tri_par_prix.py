@@ -1,11 +1,11 @@
 from models.PatronComposite.composant import Composant
-from models.PatronStrategie.tri.strategie_tri import StrategieTrie
+from models.PatronStrategie.tri.strategie_tri import StrategieTri
 
 
-class triParPrix(StrategieTrie):
+class triParPrix(StrategieTri):
     def __init__(self):
         super().__init__()
 
     def tri(self, produits: list[Composant]) -> list[Composant]:
-        produits.sort(key=lambda composant: composant.prix)
+        produits = sorted(produits, key=lambda composant: composant.prix)
         return produits

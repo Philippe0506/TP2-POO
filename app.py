@@ -1,14 +1,17 @@
 from flask import Flask, render_template, request
 from catalogue import Catalogue
-
+from models.PatronStrategie.affichage.affichage_detaille import AffichageDetaille
+from models.PatronStrategie.tri.tri_par_popularite import triParPopularite
+from models.PatronStrategie.tri.tri_par_prix import triParPrix
 app = Flask(__name__)
 catalogue = Catalogue("data/catalogue.json")
 
 
 @app.route("/")
 def index():
-    tri = request.args.get("tri", "nom")
-    affichage = request.args.get("affichage", "compact")
+
+    tri = triParPrix() 
+    affichage = AffichageDetaille()  
 
     # ===== AJOUTER DU CODE ICI POUR INSTANCIER VOS STRATÉGIES APRÈS LE REFACTORING =====
 
