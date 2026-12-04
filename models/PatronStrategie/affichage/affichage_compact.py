@@ -11,7 +11,7 @@ class AffichageCompact(Affichage):
         for produit in produits:
             donnees = {"id": produit.id,
                        "nom": produit.nom,
-                       "prix": produit.prix,
+                       "prix_total": produit.prix,
                        "nb_ventes": produit.nb_ventes,
                        "image_url": produit.image_url}
             resultat.append(donnees)

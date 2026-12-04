@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request
 from catalogue import Catalogue
+from models.PatronStrategie.affichage.affichage_compact import AffichageCompact
 from models.PatronStrategie.affichage.affichage_detaille import AffichageDetaille
+from models.PatronStrategie.tri.tri_par_nom import tri_par_nom
 from models.PatronStrategie.tri.tri_par_popularite import triParPopularite
 from models.PatronStrategie.tri.tri_par_prix import triParPrix
 app = Flask(__name__)
@@ -10,8 +12,18 @@ catalogue = Catalogue("data/catalogue.json")
 @app.route("/")
 def index():
 
-    tri = triParPrix() 
-    affichage = AffichageDetaille()  
+    tri = request.args.get("tri")
+    affichage = request.args.get("affichage")
+    if tri == "popularite":
+        tri = triParPopularite()
+    elif tri == "prix":
+        tri = triParPrix()
+    else:
+        tri = tri_par_nom() 
+    if affichage == "detaille":
+        affichage = AffichageDetaille()
+    else:
+        affichage = AffichageCompact()  
 
     # ===== AJOUTER DU CODE ICI POUR INSTANCIER VOS STRATÉGIES APRÈS LE REFACTORING =====
 
