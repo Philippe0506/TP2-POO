@@ -3,7 +3,7 @@ from models.PatronComposite.composant import Composant
 from models.PatronComposite.produit_numerique import ProduitNumerique
 from models.PatronComposite.bundle import Bundle
 from models.PatronStrategie.affichage.strategie_affichage import Affichage
-from models.PatronStrategie.tri.strategie_tri import StrategieTrie
+from models.PatronStrategie.tri.strategie_tri import StrategieTri, StrategieTri
 
 
 class Catalogue:
@@ -50,7 +50,7 @@ class Catalogue:
     def obtenir(self, id: int) -> Composant | None:
         return self._produits.get(id)
 
-    def afficher_produits(self, tri: StrategieTrie, affichage: Affichage) -> list[dict]:
+    def afficher_produits(self, tri: StrategieTri, affichage: Affichage) -> list[dict]:
         produits = self.tous()
-        filtrer = tri.trie(produits)
+        filtrer = tri.tri(produits)
         return affichage.formater(filtrer)

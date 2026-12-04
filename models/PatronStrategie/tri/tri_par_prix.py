@@ -6,6 +6,6 @@ class triParPrix(StrategieTrie):
     def __init__(self):
         super().__init__()
 
-    def trie(self, produits: list[Composant]) -> list[Composant]:
+    def tri(self, produits: list[Composant]) -> list[Composant]:
         produits.sort(key=lambda composant: composant.prix)
         return produits
